@@ -1,0 +1,23 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,NORMAL -,NORMAL -,PASS,output/test-log.txt
+T02,Missing or empty input (value),FAULT missing value,FAULT missing value,PASS,output/test-log.txt
+T03,Constraint violation (voltage 150),FAULT value out of range,FAULT value out of range,PASS,output/test-log.txt
+T04,Missing threshold,FAULT missing threshold,FAULT missing threshold,PASS,output/test-log.txt
+T05,Missing sensor name,FAULT missing sensor,FAULT missing sensor,PASS,output/test-log.txt
+T06,Missing timestamp,FAULT missing timestamp,FAULT missing timestamp,PASS,output/test-log.txt
+T07,Voltage below range (-1),FAULT value out of range,FAULT value out of range,PASS,output/test-log.txt
+T08,Voltage above range (101),FAULT value out of range,FAULT value out of range,PASS,output/test-log.txt
+T09,Voltage lower limit (0) accepted,NORMAL -,NORMAL -,PASS,output/test-log.txt
+T10,Voltage upper limit (100) accepted,ALARM -,ALARM -,PASS,output/test-log.txt
+T11,Current above range (101),FAULT value out of range,FAULT value out of range,PASS,output/test-log.txt
+T12,Temperature below range (-41),FAULT value out of range,FAULT value out of range,PASS,output/test-log.txt
+T13,Temperature above range (126),FAULT value out of range,FAULT value out of range,PASS,output/test-log.txt
+T14,Threshold out of range (150),FAULT threshold out of range,FAULT threshold out of range,PASS,output/test-log.txt
+T15,Non-numeric value,FAULT value is not a number,FAULT value is not a number,PASS,output/test-log.txt
+T16,NaN value,FAULT value out of range,FAULT value out of range,PASS,output/test-log.txt
+T17,One sample removed (SAMPLE-0005),1 missing 2026-01-01T12:00:00Z,1 missing 2026-01-01T12:00:00Z,PASS,output/test-log.txt
+T18,Two samples in a row removed,2 missing 2026-01-01T12:00:00Z 2026-01-01T13:00:00Z,2 missing 2026-01-01T12:00:00Z 2026-01-01T13:00:00Z,PASS,output/test-log.txt
+T19,No samples at all,0 missing,0 missing,PASS,output/test-log.txt
+T20,Out-of-range reading keeps active alarm,FAULT alarm=ON,FAULT alarm=ON,PASS,output/test-log.txt
+T21,Good reading after fault recovers,NORMAL alarm=OFF,NORMAL alarm=OFF,PASS,output/test-log.txt
+T22,Full practice data baseline,records=24 alarm=13 fault=0 gaps=0,records=24 alarm=13 fault=0 gaps=0,PASS,output/test-log.txt

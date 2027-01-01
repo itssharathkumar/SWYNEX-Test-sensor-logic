@@ -1,0 +1,67 @@
+T01 PASS Normal input
+  expected: NORMAL -
+  observed: NORMAL -
+T02 PASS Missing or empty input (value)
+  expected: FAULT missing value
+  observed: FAULT missing value
+T03 PASS Constraint violation (voltage 150)
+  expected: FAULT value out of range
+  observed: FAULT value out of range
+T04 PASS Missing threshold
+  expected: FAULT missing threshold
+  observed: FAULT missing threshold
+T05 PASS Missing sensor name
+  expected: FAULT missing sensor
+  observed: FAULT missing sensor
+T06 PASS Missing timestamp
+  expected: FAULT missing timestamp
+  observed: FAULT missing timestamp
+T07 PASS Voltage below range (-1)
+  expected: FAULT value out of range
+  observed: FAULT value out of range
+T08 PASS Voltage above range (101)
+  expected: FAULT value out of range
+  observed: FAULT value out of range
+T09 PASS Voltage lower limit (0) accepted
+  expected: NORMAL -
+  observed: NORMAL -
+T10 PASS Voltage upper limit (100) accepted
+  expected: ALARM -
+  observed: ALARM -
+T11 PASS Current above range (101)
+  expected: FAULT value out of range
+  observed: FAULT value out of range
+T12 PASS Temperature below range (-41)
+  expected: FAULT value out of range
+  observed: FAULT value out of range
+T13 PASS Temperature above range (126)
+  expected: FAULT value out of range
+  observed: FAULT value out of range
+T14 PASS Threshold out of range (150)
+  expected: FAULT threshold out of range
+  observed: FAULT threshold out of range
+T15 PASS Non-numeric value
+  expected: FAULT value is not a number
+  observed: FAULT value is not a number
+T16 PASS NaN value
+  expected: FAULT value out of range
+  observed: FAULT value out of range
+T17 PASS One sample removed (SAMPLE-0005)
+  expected: 1 missing 2026-01-01T12:00:00Z
+  observed: 1 missing 2026-01-01T12:00:00Z
+T18 PASS Two samples in a row removed
+  expected: 2 missing 2026-01-01T12:00:00Z 2026-01-01T13:00:00Z
+  observed: 2 missing 2026-01-01T12:00:00Z 2026-01-01T13:00:00Z
+T19 PASS No samples at all
+  expected: 0 missing
+  observed: 0 missing
+T20 PASS Out-of-range reading keeps active alarm
+  expected: FAULT alarm=ON
+  observed: FAULT alarm=ON
+T21 PASS Good reading after fault recovers
+  expected: NORMAL alarm=OFF
+  observed: NORMAL alarm=OFF
+T22 PASS Full practice data baseline
+  expected: records=24 alarm=13 fault=0 gaps=0
+  observed: records=24 alarm=13 fault=0 gaps=0
+Passed 22 of 22
